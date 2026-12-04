@@ -19,7 +19,7 @@ import com.etebarian.meowbottomnavigation.MeowBottomNavigation;
 import com.example.invscan.interfaces.MenuListener;
 
 public class MainActivity extends AppCompatActivity implements MenuListener {
-    // Инциализация навигационной панели
+    // Set up the navigation bar
     MeowBottomNavigation bottomNav;
 
     public static String SELECTED_ITEM_INVENTORY = "";
@@ -29,18 +29,18 @@ public class MainActivity extends AppCompatActivity implements MenuListener {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        // Переменная навигационной панели
+        // Navigation bar view
         bottomNav = findViewById(R.id.bottomNav);
 
-        // Объекты навигационной панели
+        // Navigation bar items
         bottomNav.add(new MeowBottomNavigation.Model(1,R.drawable.ic_home));
         bottomNav.add(new MeowBottomNavigation.Model(2,R.drawable.ic_search));
 
-        // Показать нав. панель
+        // Show the navigation bar
         bottomNav.setOnShowListener(new MeowBottomNavigation.ShowListener() {
             @Override
             public void onShowItem(MeowBottomNavigation.Model item) {
-                // Инициализация переменной вывода определённой страницы
+                // Set up the page to show
                 Fragment fragment = null;
                 if (item.getId()==1) {
                     fragment = new HomeFragment();
@@ -48,23 +48,23 @@ public class MainActivity extends AppCompatActivity implements MenuListener {
                     fragment = new SearchFragment();
                 }
 
-                // Вывод страницы
+                // Show the page
                 loadFragment(fragment);
             };
         });
 
-        // Инициализация выбранного объекта
+        // Set up the selected item
         bottomNav.show(1,true);
-        // По нажатию на меню
+        // On a menu tap
         bottomNav.setOnClickMenuListener(new MeowBottomNavigation.ClickListener() {
             @Override
             public void onClickItem(MeowBottomNavigation.Model item) {
-                // Вывод красивого выбранного объекта
+                // Highlight the selected item
                 /*Toast.makeText(getApplicationContext(),"You clicked "+item.getId(), Toast.LENGTH_SHORT).show();*/
             }
         });
 
-        // При пере выборе объектов
+        // When an item is reselected
         bottomNav.setOnReselectListener(new MeowBottomNavigation.ReselectListener() {
             @Override
             public void onReselectItem(MeowBottomNavigation.Model item) {
@@ -74,7 +74,7 @@ public class MainActivity extends AppCompatActivity implements MenuListener {
     }
 
     public void loadFragment(Fragment fragment) {
-        // Замена страниц
+        // Switch pages
         getSupportFragmentManager()
                 .beginTransaction()
                 .replace(R.id.nav_host_fragment_container,fragment, null)
@@ -85,7 +85,7 @@ public class MainActivity extends AppCompatActivity implements MenuListener {
     public void onMenuClick(int menuOption) {
         if (menuOption == 2) {
             ////loadFragment(SearchFragment.newInstance(classroomNum));
-            //// Инициализация выбранного объекта
+            //// Set up the selected item
             bottomNav.show(2,true);
         }
     }

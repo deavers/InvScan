@@ -56,7 +56,7 @@ public class CartListActivity extends AppCompatActivity {
 
         initView();
 
-        // Сегодняшняя дата
+        // Today's date
         long date = System.currentTimeMillis();
         SimpleDateFormat sdf = new SimpleDateFormat("yy_MM_dd_");
         dateString = sdf.format(date);
@@ -79,9 +79,9 @@ public class CartListActivity extends AppCompatActivity {
         otchot.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                // Формирование отчёта
+                // Build the report
                 formOtchot();
-                // Поделиться отчётом
+                // Share the report
 
             }
         });

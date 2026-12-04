@@ -325,7 +325,7 @@ public class ScannerActivity extends AppCompatActivity {
             view.findViewById(R.id.buttonYes).setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-                    // Добавить в базу
+                    // Add to the database
                     viewModel.changeItemClassroom(foundedItem.getInventory_num(),SearchFragment.SELECTED_NUM);
                     alertDialogg.cancel();
                 }

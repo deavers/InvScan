@@ -208,7 +208,7 @@ public class SearchFragment extends Fragment {
         //listItems = new ArrayList<>();
         itemsCheckedList = new ArrayList<>();
         itemsCheckedList2 = new ArrayList<>();
-        // Сегодняшняя дата
+        // Today's date
         long date = System.currentTimeMillis();
         long hours = System.currentTimeMillis();
         SimpleDateFormat sdf = new SimpleDateFormat("EEE, MMM d, yyyy");
